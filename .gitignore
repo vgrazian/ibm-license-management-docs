@@ -1,0 +1,51 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Thumbnails
+Thumbs.db
+
+# Node modules (for Marp/Mermaid CLI)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Generated files
+*.pdf
+*.html
+diagrams/*.png
+diagrams/*.svg
+!schemas-*.png
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Build outputs
+dist/
+build/
+out/
+
+# Backup files
+*.bak
+*.backup
+
+# Made with Bob

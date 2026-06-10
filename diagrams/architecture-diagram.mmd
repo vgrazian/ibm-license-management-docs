@@ -1,0 +1,40 @@
+graph TB
+    subgraph "Kubernetes Clusters"
+        GKE1[GKE Cluster 1<br/>ILS Instance]
+        GKE2[GKE Cluster 2<br/>ILS Instance]
+        K8S1[Vanilla K8s<br/>ILS Instance]
+    end
+    
+    subgraph "Virtual Machines"
+        LVM[Linux VMs<br/>ILMT Scanners]
+        WVM[Windows VMs<br/>ILMT Scanners]
+    end
+    
+    subgraph "Central Management"
+        ANSIBLE[Ansible Control<br/>Automation Hub]
+        ILMT[ILMT Server<br/>PVU Repository]
+        ILR[IBM License Reporter<br/>Aggregator]
+    end
+    
+    subgraph "IBM Cloud"
+        IBM[IBM License Use<br/>Management]
+    end
+    
+    ANSIBLE -->|Deploy| GKE1
+    ANSIBLE -->|Deploy| GKE2
+    ANSIBLE -->|Deploy| K8S1
+    ANSIBLE -->|Deploy| LVM
+    ANSIBLE -->|Deploy| WVM
+    
+    GKE1 -->|VPC Data| ILR
+    GKE2 -->|VPC Data| ILR
+    K8S1 -->|VPC Data| ILR
+    LVM -->|Scan Results| ILMT
+    WVM -->|Scan Results| ILMT
+    ILMT -->|PVU Data| ILR
+    ILR -->|Compliance Report| IBM
+    
+    style ANSIBLE fill:#ff832b,color:#000
+    style ILMT fill:#da1e28,color:#fff
+    style ILR fill:#da1e28,color:#fff
+    style IBM fill:#0f62fe,color:#fff

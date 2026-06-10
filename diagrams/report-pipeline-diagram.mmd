@@ -1,0 +1,12 @@
+graph LR
+    A[ILMT Server] -->|API| D[Report Scripts]
+    B[ILS Instances] -->|API| D
+    C[ILR Instance] -->|API| D
+    D -->|Upload| E[Google Cloud Storage]
+    E -->|Lifecycle| F[2-Year Retention]
+    E -->|Replicate| G[Backup Storage]
+    E -->|Alert| H[Monitoring]
+    
+    style D fill:#ff832b,color:#000
+    style E fill:#0f62fe,color:#fff
+    style F fill:#da1e28,color:#fff

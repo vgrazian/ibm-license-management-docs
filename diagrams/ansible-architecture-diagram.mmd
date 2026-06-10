@@ -1,0 +1,15 @@
+graph TD
+    A["Ansible Control Node<br/>- Playbooks (IBM Official + Custom)<br/>- Inventory (All systems)<br/>- Vault (Encrypted credentials)"]
+    
+    B["Linux VMs<br/><br/>ILMT<br/>Scanner"]
+    C["Windows VMs<br/><br/>ILMT<br/>Scanner"]
+    D["K8s Clusters<br/><br/>ILS<br/>Operator"]
+    
+    A --> B
+    A --> C
+    A --> D
+    
+    style A fill:#0f62fe,stroke:#0f62fe,color:#ffffff
+    style B fill:#ff832b,stroke:#ff832b,color:#ffffff
+    style C fill:#ff832b,stroke:#ff832b,color:#ffffff
+    style D fill:#da1e28,stroke:#da1e28,color:#ffffff
