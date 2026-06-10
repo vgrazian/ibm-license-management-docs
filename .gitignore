@@ -13,11 +13,14 @@ package-lock.json
 yarn.lock
 
 # Generated files
-*.pdf
 *.html
 diagrams/*.png
 diagrams/*.svg
 !schemas-*.png
+
+# Allow presentation output files
+!IBM-License-Management-Presentation.pdf
+!IBM-License-Management-Presentation.pptx
 
 # Temporary files
 *.tmp
